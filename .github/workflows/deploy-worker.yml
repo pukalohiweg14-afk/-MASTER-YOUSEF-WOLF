@@ -1,0 +1,156 @@
+name: Deploy MASTER YOUSEF WOLF Worker
+
+on:
+  # Production deployment is manual and requires an explicit confirmation.
+  workflow_dispatch:
+    inputs:
+      confirm_production:
+        description: "Confirm deployment to the production Cloudflare Worker"
+        required: true
+        type: choice
+        options:
+          - "no"
+          - "yes"
+        default: "no"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: master-yousef-wolf-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/main' && inputs.confirm_production == 'yes' }}
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+    steps:
+      - name: Checkout approved main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Verify Cloudflare credentials are configured
+        id: cloudflare_account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN in GitHub Environment 'production'."
+            exit 1
+          fi
+          CLOUDFLARE_ACCOUNT_ID="$(awk -F '"' '$1 ~ /^account_id[[:space:]]*=/ {print $2; exit}' wrangler.toml)"
+          if [[ ! "$CLOUDFLARE_ACCOUNT_ID" =~ ^[a-fA-F0-9]{32}$ ]]; then
+            echo "::error::wrangler.toml must contain the 32-character hexadecimal Cloudflare Account ID."
+            exit 1
+          fi
+          echo "account_id=$CLOUDFLARE_ACCOUNT_ID" >> "$GITHUB_OUTPUT"
+          echo "Cloudflare token and configured Account ID are present; values are not displayed."
+
+      - name: Verify Cloudflare token can access the selected account
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ steps.cloudflare_account.outputs.account_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! payload="$(curl --silent --show-error --fail \
+            --header "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            "https://api.cloudflare.com/client/v4/accounts/${CLOUDFLARE_ACCOUNT_ID}")"; then
+            echo "::error::Cloudflare rejected the token/account pair. Check account selection and token permissions."
+            exit 1
+          fi
+          printf '%s' "$payload" | node --input-type=module -e '
+            let raw = "";
+            for await (const chunk of process.stdin) raw += chunk;
+            const data = JSON.parse(raw);
+            const expected = process.env.CLOUDFLARE_ACCOUNT_ID.toLowerCase();
+            if (data.success !== true || !data.result || data.result.id?.toLowerCase() !== expected) {
+              console.error("::error::Cloudflare API did not confirm the configured account ID.");
+              process.exit(1);
+            }
+            console.log("Cloudflare API confirmed the configured account ID. Secret values remain hidden.");
+          '
+
+      - name: Validate required Worker runtime secrets
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          UUID: ${{ secrets.UUID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          for name in GEMINI_API_KEY TG_BOT_TOKEN UUID; do
+            if [[ -z "${!name:-}" ]]; then
+              echo "::error::Missing required ${name} in GitHub Environment 'production'. Add a newly rotated value; never reuse credentials committed in the source repository."
+              exit 1
+            fi
+          done
+          echo "All required Worker runtime secret names are configured; values are hidden."
+
+      - name: Validate Worker build
+        run: npm run check
+
+      - name: Install runtime secrets in Cloudflare Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          UUID: ${{ secrets.UUID }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          printf '%s' "$GEMINI_API_KEY" | npx wrangler secret put GEMINI_API_KEY
+          printf '%s' "$TG_BOT_TOKEN" | npx wrangler secret put TG_BOT_TOKEN
+          printf '%s' "$UUID" | npx wrangler secret put UUID
+          echo "Worker runtime secrets were submitted to Cloudflare without printing their values."
+
+      - name: Deploy Worker to Cloudflare
+        run: npx wrangler deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+
+      - name: Smoke-test deployed public Worker
+        env:
+          WORKER_URL: ${{ vars.WORKER_URL }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const configured = process.env.WORKER_URL || readFileSync('wrangler.toml', 'utf8').match(/^PUBLIC_URL\s*=\s*"([^"]+)"/m)?.[1];
+          if (!configured) {
+            console.error('No WORKER_URL Environment variable or PUBLIC_URL in wrangler.toml.');
+            process.exit(1);
+          }
+          const normalized = /^https?:\/\//i.test(configured) ? configured : `https://${configured}`;
+          const url = normalized.endsWith('/') ? normalized.slice(0, -1) : normalized;
+          let response;
+          for (let attempt = 1; attempt <= 8; attempt++) {
+            try {
+              response = await fetch(url, { headers: { 'user-agent': 'MASTER-YOUSEF-WOLF-release-smoke-test/1.0' } });
+              if (response.status < 500) break;
+            } catch (error) {
+              if (attempt === 8) throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, 5000));
+          }
+          const body = await response.text();
+          if (response.status >= 500 || /error code: 1101|worker threw exception|internal server error/i.test(body)) {
+            console.error(`Worker smoke test failed: HTTP ${response.status}; runtime error signature detected.`);
+            process.exit(1);
+          }
+          console.log(`Worker root responded with HTTP ${response.status}; no 1101 signature detected.`);
+          NODE

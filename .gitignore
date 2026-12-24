@@ -1,11 +1,18 @@
 # Node
 node_modules/
 .env
-.env.local
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
 
 # Wrangler
 .wrangler/
-.dev.vars
+
+# Generated static Pages output
+build/
+dist/
 
 # OS / Editor
 .DS_Store
@@ -19,6 +26,10 @@ Thumbs.db
 __pycache__/
 *.pyc
 *.pyo
+.venv/
 
 # Logs
 *.log
+
+# Temporary WOLF staging deployment config
+wrangler.wolf-staging.deploy.toml

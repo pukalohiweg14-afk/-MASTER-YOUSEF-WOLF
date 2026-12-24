@@ -1,179 +1,151 @@
-# 🐺 MASTER YOUSEF WOLF EMPIRE — Panel-Silence
+<!-- MASTER YOUSEF WOLF | OFFICIAL PROJECT README -->
 
-پنل مدیریت VPN بر پایه‌ی **Cloudflare Workers** (Sukot v2.7.0) با رمز جدید، ایدی‌های پشتیبانی، و بنر اعلامیه.
+<div align="center">
 
----
+<img src="assets/master-yousef-wolf-banner.svg" alt="MASTER YOUSEF WOLF — Signature Edition" width="100%"/>
 
-## 🔗 آدرس پنل فعال
+# 🐺 MASTER YOUSEF WOLF
+### ULTIMATE PANEL • SIGNATURE EDITION
 
-**https://panel-silence3.panel-silence.workers.dev**
+**A fierce identity. A focused control experience. Built for the edge.**
 
-## 🔐 رمز پنل
+[![Cloudflare Workers](https://img.shields.io/badge/Runtime-Cloudflare%20Workers-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://workers.cloudflare.com/)
+[![Wrangler](https://img.shields.io/badge/Deploy-Wrangler-F38020?style=for-the-badge&logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/workers/wrangler/)
 
-```
-M@st3r_Y0us3f#W0LF!928
-```
+**ساخته و توسعه توسط MASTER YOUSEF**
 
-## 📞 ایدی‌های پشتیبانی
-
-- پشتیبانی اول: **@Kmnbvczx0090**
-- پشتیبانی دوم: **@vpnstan2**
-
-## 📣 کانال تلگرام
-
-**https://t.me/vpnstan1**
+</div>
 
 ---
 
-## ✅ آپگریدهای اعمال‌شده
+## 🐺 هویت پروژه
 
-| # | آپگرید | توضیح |
-| --- | --- | --- |
-| 1 | 🔐 رمز پنل جدید | رمز به `M@st3r_Y0us3f#W0LF!928` تغییر کرد (داخل KV `panel_settings` ذخیره شده) |
-| 2 | 📞 ایدی‌های پشتیبانی در فیلد تلگرام | فیلد `telegram` در `panel_settings` به‌روزرسانی شد تا هر دو ایدی پشتیبانی رو نشون بده |
-| 3 | 📣 بنر اعلامیه با ایدی پشتیبانی | فیلد `announce` در `wolf_state` با متن «🐺 MASTER YOUSEF WOLF EMPIRE — پشتیبانی: @Kmnbvczx0090 \| @vpnstan2 👑» به‌روزرسانی شد |
-| 4 | 🌐 ورکر تازه و پایدار | روی `panel-silence3` مستقر شد با کد اصلی بدون تغییر، از همون KV مشترک استفاده می‌کنه |
-| 5 | 🤖 تنظیمات tgBot | آدرس `tgBotUrl` به‌روزرسانی شد تا به ورکر جدید `panel-silence3` اشاره کنه |
+**MASTER YOUSEF WOLF** یک پنل مبتنی بر Cloudflare Workers با هویت مستقل، رابط تاریک و جزئیات مشکی، طلایی و زرشکی است.
 
----
+- نام محصول، داشبورد و پنل: **MASTER YOUSEF WOLF**
+- نام سازنده و اعتباردهی داخل پنل: **MASTER YOUSEF**
+- کانال رسمی: [@vpnstan1](https://t.me/vpnstan1)
+- پشتیبانی رسمی: [@Kmnbvczx0090](https://t.me/Kmnbvczx0090)
+- نشان اصلی: گرگ تاج‌دار
+- ساخت کانفیگ جدید: انتخاب از فهرست ۱۰ نام رسمی WOLF
+- طراحی: موبایل‌محور، واکنش‌گرا و مستقل از منطق احراز هویت
 
-## 📁 فایل‌های این ریپو
+## ✦ ساختار پروژه
 
-| فایل | توضیح |
-| --- | --- |
-| `panel-silence-worker.js` | کد ورکر اصلی پنل (Sukot v2.7.0) — آماده deploy |
-| `wrangler.toml` | فایل کانفیگ wrangler (با متغیرهای env شامل ایدی‌های پشتیبانی) |
-| `update_kv_branding.py` | اسکریپت پایتون برای اعمال آپگریدهای رمز/پشتیبانی/بنر روی KV |
-| `.gitignore` | فایل نادیده‌گیری گیت |
-| `README.md` | این فایل |
+| مسیر | کاربرد |
+|---|---|
+| `panel-silence-worker.js` | هسته اصلی Worker |
+| `branding/wolf-ui.css` | پوسته اختصاصی WOLF |
+| `assets/master-yousef-wolf-logo.svg` | نشان اصلی |
+| `assets/master-yousef-wolf-banner.svg` | بنر پروژه |
+| `scripts/repair-worker.js` | اصلاحات محدود و کنترل‌شده روی خروجی Worker |
+| `scripts/verify-wolf.js` | دروازه بررسی ایستای انتشار |\n| `modules/wolf-manage-page.js` | صفحه مدیریت کاربران در مسیر `/_my/manage` پس از ورود مدیر |\n| `modules/wolf-capability-routes.js` | APIهای افزایشی جزئیات، ویرایش و صفرکردن مصرف کاربر |
+| `.github/workflows/deploy-worker.yml` | انتشار دستی Cloudflare و نصب runtime secrets |
+| `wrangler.toml` | تنظیمات Worker اصلی و bindingها |
+| `wolf-branded-worker.js` | لایهٔ نمایش MASTER YOUSEF WOLF برای runtime مستقل |
+| `vendor/wolf-core/worker.js` | هستهٔ runtime واردشده؛ بدون تغییر در سورس اصلی |
+| `wrangler.wolf-staging.toml` | تنظیمات Worker آزمایشی مستقل |
+| `migrations/wolf/0001_init.sql` | ساختار D1 آزمایشی مستقل |
+| `.github/workflows/deploy-wolf-staging.yml` | انتشار دستی و ایمن محیط آزمایشی از GitHub Actions |
 
----
+## 👥 مدیریت کاربران WOLF\n\nپس از انتشار نسخه‌ای که این شاخه را در خود دارد و ورود مدیر، صفحه مدیریت از مسیر زیر در دسترس خواهد بود:\n\n- `https://master-yousef-wolf.g7781222.workers.dev/_my/manage`\n\nاین صفحه جست‌وجو، مشاهده جزئیات، فعال/غیرفعال‌سازی، تمدید روز، تنظیم سقف حجم و تعداد اتصال، یادداشت و صفرکردن مصرف ثبت‌شده را فراهم می‌کند. عملیات از APIهای محافظت‌شده با نشست مدیر انجام می‌شود و رکورد کاربر یا شناسه‌ها را حذف نمی‌کند. این مسیر هنوز روی Worker زنده آزمایش نشده است.\n\n## 📡 اطلاعات رسمی
 
-## 🚀 راهنمای کامل: از صفر تا پنل آنلاین
+- **Telegram Channel:** https://t.me/vpnstan1
+- **Support:** https://t.me/Kmnbvczx0090
+- **Creator:** MASTER YOUSEF
 
-### قدم ۱: ساخت ریپو تازه روی گیت‌هاب
+کانال و پشتیبانی دو مقصد مستقل هستند و نباید به‌جای یکدیگر نمایش داده شوند.
 
-چون اکانت قبلی خراب شده، با اکانت جدیدت:
+## 🚦 وضعیت تأیید
 
-1. برو به **github.com** و وارد شو
-2. بالا راست، روی **`+`** کلیک کن → **New repository**
-3. اسم بده: `wolf-empire` (یا هر چی دوست داری)
-4. ⚠️ حتماً **Private** انتخاب کن (چون توش توکن ربات و UUID هست)
-5. تیک **Add a README file** رو نزن (ما خودمون README می‌ذاریم)
-6. **Create repository** رو بزن
+| مورد | وضعیت |
+|---|---|
+| فایل‌های برندینگ WOLF | موجود در مخزن |
+| اصلاحات اعتباردهی قدیمی | در شاخه اصلاح برند آماده بررسی |
+| بررسی ایستای قبلی Worker | موفق |
+| انتشار Production روی Cloudflare | هنوز تأیید نشده |
+| ورود مدیر و نشست پایدار | تست زنده لازم است |
+| کاربران، اشتراک و QR | تست زنده لازم است |
+| اتصال کلاینت V2RayNG | تست زنده لازم است |
 
-### قدم ۲: آپلود فایل‌ها
+**شفافیت:** موفقیت GitHub Actions یا Wrangler dry-run به‌تنهایی به معنی سالم بودن Worker زنده نیست.
 
-روی صفحه‌ی مخزن جدیدت:
+## 🧪 بررسی محلی
 
-1. روی **`uploading an existing file`** کلیک کن
-2. این فایل‌ها رو بکش توش:
-   - `panel-silence-worker.js`
-   - `wrangler.toml`
-   - `update_kv_branding.py`
-   - `.gitignore`
-   - `README.md`
-3. پیام کامت بنویس: `initial panel setup`
-4. **Commit changes** رو بزن
-
-> 💡 **راه جایگزین:** اگه آپلود روی گوشی سخته، می‌تونی از فایل `wolf-empire.zip` (که کنار این پوشه‌ست) استفاده کنی. فقط فایل‌ها رو ازش extract کن و دوباره آپلود کن.
-
-### قدم ۳: ویرایش `wrangler.toml` با مقادیر اکانت خودت
-
-اگه می‌خوای روی اکانت Cloudflare خودت دیپلوی کنی، این مقادیر رو ویرایش کن:
-
-```toml
-[[kv_namespaces]]
-binding = "KV"
-id = "KV_NAMESPACE_ID_OWN"  # آیدی KV namespace خودت
-
-[vars]
-TG_BOT_TOKEN = "YOUR_TG_BOT_TOKEN"  # توکن ربات تلگرام خودت
-UUID = "YOUR_UUID"  # UUID خودت
-TG_ADMIN_ID = "YOUR_TG_ADMIN_ID"
-PUBLIC_URL = "your-worker.your-subdomain.workers.dev"
-```
-
-> ⚠️ اگه فقط می‌خوای از همون پنل فعلی (`panel-silence3`) استفاده کنی و نیازی به دیپلوی مجدد نیست، نیازی به تغییر `wrangler.toml` نیست. فقط فایل‌ها رو روی گیت‌هاب نگه دار برای پشتیبان.
-
-### قدم ۴: دیپلوی ورکر (اگه لازم شد)
+پیش‌نیاز: Node.js و npm.
 
 ```bash
-# 1) کلون کن
-git clone https://github.com/YOUR_USERNAME/wolf-empire.git
-cd wolf-empire
-
-# 2) نصب wrangler
-npm i -g wrangler
-
-# 3) لاگین به Cloudflare
-wrangler login
-
-# 4) دیپلوی
-wrangler deploy
+npm install
+npm run check
 ```
 
-### قدم ۵: اعمال آپگریدهای KV (رمز، پشتیبانی، بنر)
-
-اگه ورکر جدید دیپلوی کردی، این اسکریپت رو اجرا کن تا رمز و ایدی‌های پشتیبانی روی KV اعمال بشن:
+برای اجرای محلی:
 
 ```bash
-# ویرایش متغیرهای CF_TOKEN و ACCOUNT_ID داخل فایل
-python3 update_kv_branding.py
+cp .dev.vars.example .dev.vars
+npm run dev
 ```
 
----
+مقادیر محرمانه را فقط در فایل محلی خارج از Git یا Secret Manager نگه دارید.
 
-## 🔍 تست پنل
+## ☁️ نصب مستقل روی حساب Cloudflare خودتان
 
-بعد از دیپلوی:
+برای نصب جداگانه در حساب Cloudflare هر کاربر، از گردش‌کار [Deploy MASTER YOUSEF WOLF to your own Cloudflare account](.github/workflows/deploy-wolf-self-hosted.yml) استفاده کنید. راهنمای کامل تنظیم Secret و متغیر حساب در [WOLF Self-Hosted Deployment](docs/WOLF-SELF-HOSTED-DEPLOYMENT.md) قرار دارد.
 
-- **آدرس پنل:** `https://panel-silence3.panel-silence.workers.dev`
-- **رمز ورود:** `M@st3r_Y0us3f#W0LF!928`
-- **چک سلامت:** `https://panel-silence3.panel-silence.workers.dev/api/session`
+این نصب از D1 اختصاصی همان حساب استفاده می‌کند و به KV/Worker تولیدی نگهدارنده وابسته نیست. اجرای موفق smoke test فقط دسترسی صفحه و هویت WOLF را تأیید می‌کند؛ ورود، ساخت کاربر و اتصال V2RayNG هنوز باید جداگانه تست شوند.
 
-باید پاسخ JSON با این فیلدها بده:
-```json
-{
-  "authed": false,
-  "setup": false,
-  "kvBound": true,
-  "version": "2.7.0",
-  "app": "Sukot",
-  "telegram": "https://t.me/Kmnbvczx0090 | https://t.me/vpnstan2",
-  "colo": "HKG"
-}
-```
+## ☁️ انتشار آزمایشی WOLF
 
----
+پیش از انتشار Production، نسخهٔ آزمایشی را از GitHub اجرا کنید:
 
-## ⚠️ نکات امنیتی
+1. ابتدا PR شاخهٔ اصلاحات WOLF را بررسی و در `main` ادغام کنید.
+2. در GitHub وارد **Actions → Deploy MASTER YOUSEF WOLF staging** شوید.
+3. گزینهٔ تأیید را روی `yes` بگذارید و Run workflow را بزنید.
+4. Workflow دیتابیس D1 مستقل را می‌سازد یا دیتابیس آزمایشی موجود را پیدا می‌کند، Migration را اعمال می‌کند و فقط Worker آزمایشی را منتشر می‌کند.
+5. لینک Worker و نتیجهٔ تست هویت WOLF، صفحهٔ اصلی، manifest و آیکون در گزارش Actions نمایش داده می‌شود.
 
-- 🔒 ریپو رو **حتماً Private** بساز
-- 🤫 توکن ربات تلگرام (`TG_BOT_TOKEN`) و UUID هرگز به کسی نده
-- 🔄 اگه ریپو public لازم داری، اول مقادیر حساس داخل `wrangler.toml` رو با placeholder جایگزین کن
-- 🛡️ توکن Cloudflare (`CF_TOKEN`) داخل `update_kv_branding.py` هست — اگه فایل رو share کردی، اول اون رو پاک کن
+این گردش‌کار از Secret موجود `CLOUDFLARE_API_TOKEN` در GitHub Environment با نام `production` استفاده می‌کند، اما Worker اصلی، KV کاربران و Durable Object تولید را منتشر یا تغییر نمی‌دهد. برای جزئیات و سطح دسترسی توکن، [راهنمای محیط آزمایشی](docs/WOLF-STAGING-RUNTIME.md) را ببینید.
 
----
+## ☁️ انتشار Production
 
-## 🆘 پشتیبانی
+گردش‌کار انتشار دستی است و به تأیید صریح نیاز دارد:
 
-- 📞 **@Kmnbvczx0090**
-- 📞 **@vpnstan2**
-- 📣 کانال: **https://t.me/vpnstan1**
+1. در GitHub به **Settings → Environments → production** بروید.
+2. این Secretها را با مقادیر تازه و چرخانده‌شده ثبت کنید:
+   - `CLOUDFLARE_API_TOKEN` با دسترسی Account Details Read، Workers Scripts Edit و KV Storage Read/Write
+   - `WOLF_ADMIN_PASSWORD` برای رمز مدیر پنل؛ فقط در Workflow تنظیمات KV استفاده می‌شود.
+   - `GEMINI_API_KEY` برای قابلیت‌های Gemini
+   - `TG_BOT_TOKEN` برای ربات تلگرام
+   - `UUID` برای هویت کاربر/اتصال
+3. هیچ‌یک از کلیدها یا توکن‌های قدیمی موجود در مخزن مبدأ را دوباره استفاده نکنید؛ آن‌ها را در سرویس صادرکننده تعویض کنید.
+4. Account ID و KV namespace از `wrangler.toml` خوانده می‌شوند و نیازی به Secret جداگانه ندارند.
+5. از **Actions → Configure MASTER YOUSEF WOLF settings** اجرا کنید و تأیید را روی `yes` بگذارید تا تنظیمات هویت و رمز در KV ثبت و دوباره‌خوانی شوند.
+6. سپس **Actions → Deploy MASTER YOUSEF WOLF Worker** را اجرا کنید و تأیید انتشار را روی `yes` بگذارید. Workflow پیش از انتشار وجود سه runtime secret را بررسی و آن‌ها را به Cloudflare Worker منتقل می‌کند.
+7. نتیجه انتشار و تست زندهٔ Worker، ورود مدیر و ساخت اشتراک را جداگانه بررسی کنید.
 
----
+- [GitHub Actions](../../actions/workflows/deploy-worker.yml)
+- [GitHub Environments](../../settings/environments)
+- [Cloudflare Workers Dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages)
 
-## 📜 اطلاعات نسخه
+## 🔐 امنیت
 
-- **app:**MSTRYOSEF 
-  
-- **version:** 2.7.0
-- **worker name:** `panel-silence3`
-- **KV namespace ID:** `2201c97b22f246af9863c188eac94658`
-- **Durable Object:** `LiveCounter` (sqlite storage)
-- **colo:** HKG (Hong Kong)
+- رمز مدیر، UUID، توکن ربات و API Key را در کد یا فایل عمومی قرار ندهید.
+- رمزها و توکن‌هایی که در مخزن عمومی یا گفتگو افشا شده‌اند باید در سرویس صادرکننده تعویض شوند؛ حذف از آخرین commit به‌تنهایی کافی نیست.
+- توکن Cloudflare و توکن ربات تلگرام را پیش از انتشار بعدی revoke/rotate کنید.
+- اطلاعات واقعی کاربران را در نمونه‌ها و گزارش‌های عمومی منتشر نکنید.
+- KV و داده‌های کاربران را برای رفع خطای build یا deployment پاک‌سازی نکنید.
 
 ---
 
-👑 **MASTER YOUSEF WOLF EMPIRE** 🐺
+<div align="center">
+
+<img src="assets/master-yousef-wolf-logo.svg" alt="MASTER YOUSEF WOLF" width="150"/>
+
+### 🐺 MASTER YOUSEF WOLF
+**ساخته و توسعه توسط MASTER YOUSEF**
+
+*Built with focus. Styled with purpose. Operated with transparency.*
+
+**WOLF SIGNATURE • BLACK / GOLD / CRIMSON**
+
+</div>

@@ -1,0 +1,32 @@
+name: WOLF live panel smoke
+on:
+  push:
+    branches:
+      - wolf-owner-branding-and-contact-fix
+    paths:
+      - .github/workflows/wolf-live-smoke.yml
+  workflow_dispatch:
+jobs:
+  live-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check canonical Worker root
+        shell: bash
+        run: |
+          set -euo pipefail
+          BASE="https://master-yousef-wolf.g7781222.workers.dev"
+          CODE="$(curl --retry 2 --retry-delay 2 -sS -o /tmp/wolf-root.html -w '%{http_code}' "$BASE/")"
+          echo "Worker root HTTP: $CODE"
+          test "$CODE" = "200"
+          grep -Eiq '<html|<!doctype html' /tmp/wolf-root.html
+          ! grep -Eiq 'There is nothing here yet|Error 1101|Worker threw exception' /tmp/wolf-root.html
+          echo "PASS: canonical Worker root returns panel HTML"
+      - name: Check session API availability
+        shell: bash
+        run: |
+          set -euo pipefail
+          CODE="$(curl --retry 2 --retry-delay 2 -sS -o /tmp/wolf-session.json -w '%{http_code}' 'https://master-yousef-wolf.g7781222.workers.dev/api/session')"
+          echo "Session API HTTP: $CODE"
+          test "$CODE" = "200"
+          node -e "const fs=require('fs'); const x=JSON.parse(fs.readFileSync('/tmp/wolf-session.json','utf8')); if(!x || typeof x!=='object') process.exit(1); console.log('PASS: session API returns JSON')"
